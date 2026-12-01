@@ -134,5 +134,22 @@
   "ratio": 0.706,
   "read_count": 1,
   "issue": 113
+ },
+ {
+  "id": "761",
+  "title": "El otoño del patriarca",
+  "author": "Gabriel García Márquez",
+  "rating": 4,
+  "pages": 297,
+  "read": "2026-12-01",
+  "added": "2026-12-01",
+  "shelves": [],
+  "url": "https://www.goodreads.com/book/show/761",
+  "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1157235969i/761.jpg",
+  "color": "#b3dbb5",
+  "ink": "#1c1a17",
+  "ratio": 0.623,
+  "read_count": 1,
+  "issue": 114
  }
 ]
