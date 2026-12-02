@@ -2,16 +2,18 @@
   author: "",
   location: "",
   contacts: (),
-  accent: rgb("#793327"),
-  ink: rgb("#2a1f19"),
-  muted: rgb("#5c4f45"),
+  accent: rgb("#1F3A5F"),
+  ink: rgb("#1A1A1A"),
+  muted: rgb("#555555"),
   font: ("Inter", "Noto Sans CJK TC"),
   body,
 ) = {
   set document(author: author, title: author + " Resume")
-  set text(font: font, size: 10pt, lang: "en", fill: ink, ligatures: false)
+  set text(font: font, size: 10pt, lang: "en", fill: ink, ligatures: false, hyphenate: false)
   set page(paper: "a4", margin: 0.5in)
-  set par(justify: true)
+  set par(justify: false, leading: 0.6em)
+  set list(spacing: 0.8em)
+  show heading.where(level: 2): set block(above: 1.5em)
 
   show link: it => box(text(fill: accent, it))
 
@@ -33,7 +35,7 @@
 
 #let job(title: "", company: "", location: "", dates: "") = [
   #strong(title) #h(1fr) #dates \
-  #text(weight: 600, fill: rgb("#793327"), company) #h(1fr) #emph(location)
+  #text(weight: 600, company) #h(1fr) #text(fill: rgb("#555555"), location)
 ]
 
 #let proj(name, repo, stack, dates) = [
