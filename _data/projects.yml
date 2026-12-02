@@ -2,50 +2,62 @@
   repo: randyxu0711/hyenovel
   image: /assets/img/projects/hyenovel.webp   # 卡片正面;沒有就用 GitHub 自動產生的預覽圖
   summary:
-    zh: 文學小說與創作,對很多人來說不容易找到人分享或對談。於是我做了 hyenovel,讓 AI 對文字給出回饋,為創作者提供另一個角度,留一點反思其他可能性的空間。
-    en: Literary fiction and creative writing aren't easy to share or talk through with others. hyenovel lets an AI respond to your text, giving writers another angle and some room to reconsider other possibilities.
-  stack: [Python, FastAPI, React, TypeScript]
-  video: /assets/img/projects/hyenovel/demo.mp4
+    zh: 文學創作很難找到人深入討論。hyenovel 是為純文學短篇設計的閱讀工具：讀伴讀完全文，和作者來回討論；筆記的每段引文都經程式比對原稿。它在 Claude Code 上執行，有本機網頁介面，也能從 Claude Code 經 MCP 使用。
+    en: Literary fiction is hard to discuss in depth with anyone. hyenovel is a reading tool for literary short fiction. A reading companion reads the whole story and talks it through with the author, and every quote in its notes is checked against the draft in code. It runs on Claude Code, with a local web interface and MCP access from Claude Code.
+  stack: [Python, FastAPI, SQLite, React, TypeScript, MCP]
   story:
-    - shot: /assets/img/projects/hyenovel/chain.webp
-      focus: 50 52 1.06
-      title: { zh: 觀察與判斷分開, en: Observation and judgment, kept apart }
+    - shot: /assets/img/projects/hyenovel/work.webp
+      title: { zh: 稿在左，讀伴在右, en: "The draft on the left, the companion on the right" }
       text:
-        zh: 一篇故事進來，由兩個各自獨立 context 的 agent 分工。analyst 只觀察，拆出主題、意象、技法、效果、角色與節拍；criticizer 只拿到分析結果與原文，以出版編輯的角度下判斷。兩者都只有讀寫檔案的權限，不能執行指令。觀察和判斷放在同一個 context，判斷會回頭影響觀察。
-        en: A story goes to two agents with separate contexts. The analyst only observes, breaking out themes, motifs, techniques, effects, characters and beats; the criticizer sees only that analysis and the text, and judges like a publishing editor. Both can only read and write files, never run commands. Put observation and judgment in one context and the judgment leaks back into what gets observed.
+        zh: 交稿後，背景服務先完成分析。稿件直排在左，讀伴在右；讀伴引用的句子，稿上會畫出鉛筆波浪線。
+        en: Once a draft is submitted, a background service analyzes it. The draft is set vertically on the left with the companion on the right, and every line the companion quotes gets a wavy pencil mark on the draft.
       code: |
-        source.md ─ analyst ───▶ analysis.json   observe
-                    criticizer ─▶ feedback.json   judge
-    - shot: /assets/img/projects/hyenovel/chain.webp
-      focus: 52 50 1.4
-      title: { zh: 用 schema 固定形狀，內容自由, en: "Schema: fixed shape, free content" }
+        web UI ─┐
+                ├─▶ daemon ─ analyst ▶ reviewer ─▶ SQLite
+        MCP ────┘
+    - shot: /assets/img/projects/hyenovel/work.webp
+      focus: 82 42 2.2
+      title: { zh: 讀伴看不到筆記內容, en: "The companion never sees the notes" }
       text:
-        zh: 兩份輸出都有 JSON Schema。節點只有六種型別，不允許多出來的欄位；邊固定成「技法產生效果、效果服務主題」，整篇就是畫面上這條意圖鏈。回饋的每一點都指向分析裡的節點 id，才能把回饋釘在對應的節點旁邊。
-        en: Both outputs have a JSON Schema. Nodes come in six types with no extra fields allowed; edges are fixed as "technique produces effect, effect serves theme", which is exactly the chain of intent on screen. Every feedback point references analysis node ids, which is how feedback gets pinned next to the right node.
+        zh: 讀伴拿到原文和精簡後的分析；筆記只給種類與引句，不給內容，免得它照著判斷說話。每次呼叫都是不帶工具的 Claude Code 行程，讀不了檔案、也執行不了指令，限制寫在啟動參數裡，不靠 prompt。
+        en: The companion gets the text and a condensed analysis. Of the notes it sees only the category and the quote, never the content, so it doesn't parrot the judgments. Every call is a tool-less Claude Code process that can't read files or run commands; the limits live in the launch flags, not the prompt.
+      code: |
+        claude -p --safe-mode --tools "" \
+          --strict-mcp-config --no-session-persistence
+    - shot: /assets/img/projects/hyenovel/structure.webp
+      focus: 82 28 2.2
+      title: { zh: 觀察與判斷分開, en: "Observation and judgment, kept apart" }
+      text:
+        zh: 分析拆成兩次獨立的呼叫：analyst 只觀察，拆出主題、意象、技法、效果、角色與節拍；reviewer 拿到觀察結果與原文，才寫筆記。兩份輸出都要符合 JSON Schema。右欄是分析畫出的張力曲線與意象分布。
+        en: Analysis is two separate calls. The analyst only observes, breaking the story into themes, motifs, techniques, effects, characters and beats; the reviewer gets that analysis and the text, then writes the notes. Both outputs must match a JSON Schema. The right column shows the tension curve and where each motif appears.
       code: |
         node.type ∈ theme · motif · technique
                     effect · character · beat
-        additionalProperties: false
-        technique ─produces→ effect ─serves→ theme
-    - shot: /assets/img/projects/hyenovel/feedback.webp
-      focus: 42 62 1.9
-      title: { zh: 找不到出處就擋下, en: No source, no pass }
+    - shot: /assets/img/projects/hyenovel/notes.webp
+      focus: 82 40 2.2
+      title: { zh: 找不到出處就擋下, en: "No source, no pass" }
       text:
-        zh: 每條主張都要附逐字原文，像畫面上回饋底下那句引文。純 Python 的確定性層先驗 schema，再到原文裡找每一句引文：先逐字比對，再容許全形半形標點的差異，最後忽略換行與空白。找不到就不放行，把錯誤明細交回同一個 agent 重寫，讓它記得自己剛才做了什麼。
-        en: Every claim must quote the text verbatim, like the quote under the feedback on screen. A deterministic Python layer checks the schema, then looks for each quote in the source — exact match first, then tolerating full-width vs half-width punctuation, then ignoring line breaks and spaces. Anything it can't find is rejected and sent back, with the errors, to the same agent so it keeps the context of what it just did.
-    - shot: /assets/img/projects/hyenovel/axis.webp
-      focus: 50 40 1.3
-      title: { zh: 把分析畫出來, en: Drawing the analysis }
+        zh: 每條筆記至少附一段逐字原文，程式逐句到原稿裡比對，容許標點與空白的差異。找不到就退回，連同錯誤明細重新呼叫；重試兩次仍失敗就暫停。這道關卡只檢查結構與出處，不評斷讀得好不好。
+        en: Every note quotes the draft at least once, and code looks up each quote in the text, allowing for differences in punctuation and whitespace. If a quote can't be found, the output goes back to a new call with the errors attached; after two failed retries the job pauses. The gate checks structure and sources, not whether the reading is good.
+      code: |
+        exact → punctuation-normalized → whitespace-insensitive
+        rejected → new call + previous output + errors
+        2 failed retries → pause
+    - shot: /assets/img/projects/hyenovel/compare.webp
+      focus: 82 30 2.2
+      title: { zh: 改了什麼，上一版的引句去哪了, en: "What changed, and where the quotes went" }
       text:
-        zh: 通過閘門的引文會換算成在全文中的位置，於是能畫出兩張圖：意圖鏈把技法、效果、主題連成線；文本軸沿著全文攤開張力曲線、意象的復現與技法的落點。
-        en: Quotes that pass the gate are mapped to positions in the text, which makes two views possible. The chain of intent links techniques to effects to themes; the text axis lays out the tension curve, recurring motifs and where each technique lands.
-    - focus: 50 50 1
-      stat: 83.6s → 20.3s
-      stat_label: { zh: 討論一輪的回應時間, en: Response time per discussion turn }
-      title: { zh: 能來回討論，但只能讀, en: Discussion, read-only }
+        zh: 作者可以持續交新版。對照時稿件逐句對齊、逐字比對，右欄列出上一版筆記每段引句的去向，是刪掉了還是保留著。這一步純計算，不呼叫模型。
+        en: Authors can keep submitting new versions. In comparison view the drafts are aligned by sentence and diffed by character, and the right column shows where each quote from the previous notes went, deleted or kept. This step is pure computation, with no model call.
+    - shot: /assets/img/projects/hyenovel/usage.webp
+      focus: 47 40 1.6
+      stat: ≈$0.16
+      stat_label: { zh: "一篇約 2,800 字稿的分析，一次實測（API 等價參考價）", en: "One measured analysis of a ~2,800-character story (API-equivalent)" }
+      title: { zh: 每次呼叫都記帳, en: "Every call on the ledger" }
       text:
-        zh: 分析完可以點任一個節點，就這篇來回討論。討論用的 agent 全程唯讀：SDK 只給它讀檔，再加一層 hook 擋下任何寫入；討論得出的結論由它輸出 JSON，經確定性層驗過才寫入。一輪回應原本要 83.6 秒，查出是討論沒關掉 extended thinking，關掉後降到 20.3 秒。
-        en: After the analysis you can pick any node and talk the story through. The discussion agent is read-only throughout — the SDK grants only file reads, and a hook blocks any write on top of that; conclusions come back as JSON and are saved only after the deterministic layer validates them. A turn used to take 83.6s; the cause was extended thinking left on for discussion, and turning it off brought it to 20.3s.
+        zh: 每次呼叫開始前記一筆、結束後補上結果，失敗、中止、被關卡擋下都有紀錄；帳本只存數字，不存 prompt 與輸出。分析用的是使用者的 Claude 訂閱額度，不另外按 token 計費。
+        en: Each call gets a row before it starts and its result when it ends, so failures, cancellations and gate rejections are all on record; the ledger stores numbers only, never prompts or outputs. Analysis runs on the user's Claude subscription, with no per-token billing.
+
 - name: wpSBOOT
   repo: randyxu0711/wpSBOOT
   image: /assets/img/projects/wpSBOOT.webp
