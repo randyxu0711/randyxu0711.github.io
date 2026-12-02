@@ -13,25 +13,15 @@
 )
 
 == Summary
-AI engineer and full-stack developer. 2.5 years on Mail2000, an enterprise email platform with 10M+ licensed users; since 2024, building LLM agent applications on the Claude Agent SDK that stay verifiable and cost-aware: code-based guardrails, a per-turn cost ledger and a Python / React front end.
+AI engineer and full-stack developer. 2.5 years on Mail2000, an enterprise email platform with 10M+ licensed users. Building LLM applications since 2024, currently on Claude Code, with a focus on checking model output in code and tracking the cost of every call.
 
 == Skills
 - *Languages*: Python, TypeScript, JavaScript, C, C\#, Perl, SQL
-- *AI / LLM*: Claude Agent SDK, MCP, Multi-agent orchestration, Structured output, Guardrails, Prompt caching
+- *AI / LLM*: Claude Code CLI, MCP, LLM pipelines, Structured output, Guardrails, LLM observability
 - *Web & Backend*: FastAPI, React, REST API design, three.js / WebGL, Jekyll
-- *Databases & Infrastructure*: PostgreSQL, MongoDB, Docker, GitHub Actions, Linux, keepalived (VRRP), Git
+- *Databases & Infrastructure*: PostgreSQL, SQLite, MongoDB, Docker, GitHub Actions, Linux, Git
 
 == Work Experience
-
-#job(title: "AI Agent Developer", company: "Independent", location: "Remote", dates: "Apr 2024 – Present")
-
-#link("https://github.com/randyxu0711/hyenovel", strong("hyenovel")): LLM critique and discussion app for literary fiction
-- *Architecture*: Orchestration layer on the Claude Agent SDK that keeps the LLM between deterministic code: the orchestrator sequences isolated subagents, and pure-Python checks gate every output.
-- *Guardrails*: Outputs must pass JSON Schema, verbatim-quote and node-reference gates; failures go back to the same agent with the errors for self-correction. Per-agent tool allowlists, PreToolUse path guards, 12-turn and \$3 caps.
-- *Reliability*: Resumable runs via a state machine; re-analysis snapshots prior results so a failed run never leaves a story worse. Transient 5xx errors back off; quota limits fail fast.
-- *Memory*: Discussion transcripts are distilled into gated conclusions and recalled in later sessions; idempotent background settling means a session is never billed twice.
-- *Cost & latency*: Per-turn token ledger with a 70% prompt-cache hit rate, about \$0.70–0.90 per critique; disabling extended thinking cut reply time by 75% (83.6 s to 20.3 s).
-- *Full stack*: FastAPI streams progress over SSE to a React UI that draws the analysis as an intent graph and tension curve. 478 Python and 156 front-end tests, 100% coverage gate on the deterministic layer.
 
 #job(title: "Software Engineer", company: "Openfind", location: "Taipei, Taiwan", dates: "Oct 2021 – Apr 2024")
 - *Legacy system modernization*: Refactored 30+ legacy C CGI programs into shared libraries and built a REST API layer on top, so the web UI, mobile app and customer integrations share one backend.
@@ -41,12 +31,18 @@ AI engineer and full-stack developer. 2.5 years on Mail2000, an enterprise email
 
 == Projects
 
-#proj("randyxu0711.github.io", "randyxu0711/randyxu0711.github.io", "three.js / WebGL, Jekyll, GitHub Actions, Python", "2026")
-- Three scenes in three.js, incl. a 270-book shelf in one instanced draw call; plain HTML fallback.
-- Serverless CMS on GitHub Actions: opening an issue fetches the page metadata, archives it on the Wayback Machine and deploys; a weekly job points dead links to the archive. 216 tests.
+#proj("hyenovel", "randyxu0711/hyenovel", "Python, FastAPI, SQLite, React, TypeScript, MCP", "2026") \
+Reading and discussion tool for literary short fiction, built on Claude Code.
+- *Architecture*: FastAPI daemon with a 10-tool MCP server; each LLM call is a tool-less headless Claude Code process on the user's subscription; CLI-specific code sits in one runner module. SQLite holds all state; the React UI streams over SSE.
+- *Guardrails*: Analysis and notes must pass JSON Schema and a three-tier verbatim-citation gate. Rejected output is retried in a fresh call with the errors attached; two failed retries pause the job without accepting it.
+- *Isolation*: Observation, judgment and chat run in separate calls; the companion never sees note text.
+- *Cost & reliability*: Dropped the CLI's `--json-schema` after one run spent 4 hidden turns and 130K output tokens. A per-call ledger logs failures, cancellations, gate rejections and crashes; jobs resume per step.
+- *Product*: Memory suggestions backed by gated author quotes and saved only on confirmation, prior-session digests, Character Card V3 import/export, and an LLM-free version diff.
+- *Testing*: 2,060 Python and 943 front-end tests; CI enforces 100% branch coverage on deterministic code.
 
 #proj("wpSBOOT", "randyxu0711/wpSBOOT", "Python, FastAPI, PostgreSQL, Docker", "2019, rebuilt 2026")
-- Web server for a phylogenetic method published in _Bioinformatics_ (NCCU lab), re-architected in one day with an AI coding agent; PostgreSQL job queue with `SKIP LOCKED` and worker heartbeats. 59 tests.
+- Web server for wpSBOOT, a phylogenetic bootstrap method published in _Bioinformatics_ (NCCU lab): runs MAFFT, MUSCLE, ClustalW and T-Coffee and concatenates their alignments into a Super-MSA.
+- PostgreSQL job queue with `FOR UPDATE SKIP LOCKED` and worker heartbeats; input checks before any run, tool versions recorded per result for reproducibility, JSON API, Docker Compose behind Caddy HTTPS. 59 tests.
 
 == Education
 

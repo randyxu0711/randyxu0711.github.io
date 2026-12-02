@@ -13,10 +13,10 @@ role:
 
 intro:   # 卷宗封面上的自介:你是誰、現在在做什麼、工作之外。細節交給 projects 與經歷,不在這裡重複
   zh:
-    - Hi，我是 Randy，AI 工程師與全端開發者。在 Openfind 做了兩年半企業郵件平台 Mail2000 的核心開發，平台授權使用者超過一千萬；2024 年起用 Claude Agent SDK 開發 LLM agent 應用，重點是讓它可驗證、成本可控。
+    - Hi，我是 Randy，AI 工程師與全端開發者。在 Openfind 做了兩年半企業郵件平台 Mail2000 的核心開發，平台授權使用者超過一千萬；2024 年起開發 LLM 應用，目前以 Claude Code 為平台，重點是以程式檢查分析輸出、追蹤每次呼叫的用量。
     - 工作之外，我讀世界經典文學，偶爾也寫短篇。這個網站收錄我的 projects、值得一讀的技術文章，以及讀過的書。
   en:
-    - Hi, I'm Randy, an AI engineer and full-stack developer. I spent two and a half years on the core of Mail2000, Openfind's enterprise email platform with 10M+ licensed users. Since 2024 I've been building LLM agent applications on the Claude Agent SDK, with a focus on keeping them verifiable and cost-aware.
+    - Hi, I'm Randy, an AI engineer and full-stack developer. I spent two and a half years on the core of Mail2000, Openfind's enterprise email platform with 10M+ licensed users. I have been building LLM applications since 2024, currently on Claude Code, with a focus on checking analysis output in code and tracking the usage of every call.
     - Outside of work I read world classic literature and occasionally write short stories. This site collects my projects, technical articles worth reading, and the books I've read.
 
 # 每一節的小標
@@ -37,14 +37,10 @@ headings:
   all:        { zh: 全部, en: All }
 
 exploring:   # 書房近況裡的研究方向,一項一句
-  - title: { zh: 可控、可驗證的 AI agent, en: "Controllable, verifiable AI agents" }
+  - title: { zh: 評估對話型 AI 的品質, en: Evaluating conversational AI quality }
     text:
-      zh: 模型只處理需要判斷的部分；輸出格式、引用來源與操作權限由程式檢查，未通過便附上錯誤明細重試。
-      en: "The model handles only the judgment calls. Code validates output format, citations and permissions, and any failed check is retried with the specific errors attached."
-  - title: { zh: 基於 Claude Agent SDK 的多 agent 執行框架, en: A multi-agent harness on the Claude Agent SDK }
-    text:
-      zh: 每個 agent 各有工具白名單、可寫入路徑與輪數上限；流程由確定性程式編排，每一輪的用量都記入帳本。
-      en: "Each agent runs with its own tool allowlist, writable paths and turn limit. Deterministic code orchestrates the workflow, and every turn's usage is recorded in a ledger."
+      zh: 機械指標量得到字數與句式，量不到讀得好不好。hyenovel 的讀伴已以範例對話建立聲音，下一步以成對盲測評估。
+      en: "Mechanical metrics capture length and phrasing but not whether a reading is sound. hyenovel's reading companion takes its voice from example dialogues; paired blind comparisons are the next step."
   - title: { zh: 不完全資訊遊戲的 AI 教練, en: An AI coach for imperfect-information games }
     text:
       zh: 以日本麻將為對象；負責解說的 agent 只取得每一步當下可見的資訊，分析不能以結果倒推。
@@ -55,12 +51,6 @@ exploring:   # 書房近況裡的研究方向,一項一句
       en: "Studied its source, built literary-analysis skills on MemPalace semantic memory, and integrated Spotify's MCP server. This work was the precursor to hyenovel."
 
 experience:
-  - org:   { zh: 獨立開發, en: Independent }
-    title: { zh: AI Agent Developer, en: AI Agent Developer }
-    when:  { zh: 2024/4 – 至今, en: Apr 2024 – Present }
-    lead:
-      zh: 以 Claude Agent SDK 開發 LLM agent 應用，主要作品是上方的 hyenovel。
-      en: Building LLM agent applications on the Claude Agent SDK; hyenovel above is the main one.
   - org:   { zh: Openfind 網擎資訊, en: Openfind }
     title: { zh: Software Engineer, en: Software Engineer }
     when:  { zh: 2021/10 – 2024/4, en: Oct 2021 – Apr 2024 }
@@ -84,11 +74,11 @@ skills:
   - name:  { zh: 程式語言, en: Languages }
     items: [Python, TypeScript, JavaScript, C, C#, Perl, SQL]
   - name:  { zh: AI / LLM, en: AI / LLM }
-    items: [Claude Agent SDK, MCP, Multi-agent orchestration, Structured output (JSON Schema), Guardrails, Prompt caching]
+    items: [Claude Code CLI, MCP, LLM pipelines, Structured output, Guardrails, LLM observability]
   - name:  { zh: Web 與後端, en: Web & Backend }
     items: [FastAPI, React, REST API design, three.js / WebGL, Jekyll]
   - name:  { zh: 資料庫與基礎設施, en: Databases & Infrastructure }
-    items: [PostgreSQL, MongoDB, Docker, GitHub Actions, Linux, keepalived (VRRP), Git]
+    items: [PostgreSQL, SQLite, MongoDB, Docker, GitHub Actions, Linux, Git]
 
 education:
   - school: { zh: 國立政治大學 資訊科學系, en: "B.S. in Computer Science, National Chengchi University" }
