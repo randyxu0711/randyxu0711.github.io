@@ -434,7 +434,6 @@ async function start() {
     grLink.style.transform = 'translate(' + p.x.toFixed(1) + 'px, ' + p.y.toFixed(1) + 'px) translate(-50%, -50%)';
     const settled = e === 1 && re === 1;
     if (h.phase === 'down') {
-      if (e > 0.85) neighbours(h.i).forEach((j) => { if (j !== undefined) lnT[j] = 0; });
       if (e === 1) {
         gl.holdBook(-1);
         if (h.big) h.big.dispose();
@@ -537,6 +536,7 @@ async function start() {
     held.rt = covers ? (held.rear ? -2.5 * Math.PI : -Math.PI / 2) : (held.rear ? -2 * Math.PI : 0);
     held.rt0 = now;
     held.rdur = DROP * 0.5;
+    neighbours(held.i).forEach((j) => { if (j !== undefined) lnT[j] = 0; });
     gl.setHeldOnTop(false);
     const back = held.returnTo;
     const inside = heldEl.contains(document.activeElement);
