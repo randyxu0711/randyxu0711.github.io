@@ -151,5 +151,22 @@
   "ratio": 0.623,
   "read_count": 1,
   "issue": 114
+ },
+ {
+  "id": "60304769",
+  "title": "靜靜的生活",
+  "author": "Kenzaburō Ōe",
+  "rating": 0,
+  "pages": 264,
+  "read": "2026-12-12",
+  "added": "2026-12-12",
+  "shelves": [],
+  "url": "https://www.goodreads.com/book/show/60304769",
+  "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1647348444i/60304769.jpg",
+  "color": "#d8dac4",
+  "ink": "#1c1a17",
+  "ratio": 0.643,
+  "read_count": 1,
+  "issue": 124
  }
 ]
